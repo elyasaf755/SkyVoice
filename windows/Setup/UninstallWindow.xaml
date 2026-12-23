@@ -1,0 +1,64 @@
+<local:ChromeWindow x:Class="SkyVoice.UninstallWindow"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:SkyVoice"
+                    Title="Uninstall SkyVoice" Width="520" SizeToContent="Height" WindowStartupLocation="CenterScreen">
+    <Grid Margin="28,8,28,24">
+
+        <StackPanel x:Name="OptionsPage">
+            <TextBlock Text="Uninstall SkyVoice?" Style="{StaticResource Title}" />
+            <TextBlock Text="With everything checked, its files, settings and records are all removed. This cannot be undone."
+                       Style="{StaticResource Soft}" FontSize="13" Margin="0,4,0,0" />
+            <TextBlock Text="Also remove" Style="{StaticResource Heading}" />
+            <Border Style="{StaticResource Panel}">
+                <StackPanel>
+                    <CheckBox x:Name="Models" IsChecked="True">
+                        <StackPanel>
+                            <TextBlock Text="Downloaded voices and languages" />
+                            <TextBlock x:Name="ModelsText" Style="{StaticResource Soft}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </CheckBox>
+                    <CheckBox x:Name="Settings" IsChecked="True" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Settings and log" />
+                            <TextBlock Text="Your chosen voice, volume and theme" Style="{StaticResource Soft}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </CheckBox>
+                    <CheckBox x:Name="Records" IsChecked="True" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Windows' records of SkyVoice" />
+                            <TextBlock Text="Tray icon and sound mixer entries, launch history and crash reports" Style="{StaticResource Soft}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </CheckBox>
+                    <CheckBox x:Name="LaunchCache" IsChecked="True" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Windows' launch cache" />
+                            <TextBlock Text="Windows will ask for permission" Style="{StaticResource Soft}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </CheckBox>
+                    <CheckBox x:Name="SetupFile" IsChecked="True" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock Text="The downloaded installer" />
+                            <TextBlock x:Name="SetupText" Style="{StaticResource Soft}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </CheckBox>
+                </StackPanel>
+            </Border>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button Content="Cancel" MinWidth="100" Margin="0,0,8,0" IsCancel="True" Click="CloseWindow" />
+                <Button Content="Uninstall" Style="{StaticResource Primary}" MinWidth="120" Click="Remove" />
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel x:Name="ProgressPage" Visibility="Collapsed" Margin="0,40">
+            <TextBlock Text="Removing SkyVoice" Style="{StaticResource Title}" />
+            <local:StepView x:Name="Progress" Margin="0,20,0,0" />
+        </StackPanel>
+
+        <StackPanel x:Name="EndPage" Visibility="Collapsed" Margin="0,40">
+            <TextBlock x:Name="EndTitle" Text="SkyVoice is removed" Style="{StaticResource Title}" AutomationProperties.LiveSetting="Assertive" />
+            <TextBlock x:Name="EndText" Style="{StaticResource Soft}" FontSize="13" Margin="0,8,0,0" />
+            <Button x:Name="CloseButton" Content="Close" Style="{StaticResource Primary}" MinWidth="120" HorizontalAlignment="Right" Margin="0,28,0,0" Click="CloseWindow" />
+        </StackPanel>
+    </Grid>
+</local:ChromeWindow>

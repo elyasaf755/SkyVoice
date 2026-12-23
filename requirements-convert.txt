@@ -1,0 +1,3 @@
+# Only for tools/convert.py, which makes the English voice model. SkyVoice itself does not need these.
+pocket-tts==4.0.1
+torch==2.16.0

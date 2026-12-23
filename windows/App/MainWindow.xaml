@@ -1,0 +1,137 @@
+<local:ChromeWindow x:Class="SkyVoice.MainWindow"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:SkyVoice"
+                    Title="SkyVoice" Width="440" Height="860" WindowStartupLocation="CenterScreen">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Margin="20,4,20,20">
+
+            <Border x:Name="UpdateNotice" Style="{StaticResource Panel}" Margin="0,0,0,12" Background="{DynamicResource AccentSoft}"
+                    Visibility="{Binding Found, Mode=OneWay, Converter={StaticResource Visible}}">
+                <DockPanel>
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE896;" FontSize="20" Foreground="{DynamicResource Accent}"
+                               VerticalAlignment="Top" Margin="0,2,14,0" />
+                    <StackPanel>
+                        <TextBlock Text="{Binding Title, Mode=OneWay}" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                        <TextBlock Text="{Binding Details, Mode=OneWay}" Style="{StaticResource Soft}" Margin="0,2,0,0" />
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0" Visibility="{Binding CanInstall, Mode=OneWay, Converter={StaticResource Visible}}">
+                            <Button Content="Update" Style="{StaticResource Primary}" MinWidth="96" Click="InstallUpdate" />
+                            <Button Content="What's new" Margin="8,0,0,0" Click="ShowNews" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Downloading, Mode=OneWay, Converter={StaticResource Visible}}">
+                            <ProgressBar Margin="0,12,0,0" Value="{Binding Progress, Mode=OneWay}" AutomationProperties.Name="Download" />
+                            <Button Content="Cancel" HorizontalAlignment="Left" MinWidth="96" Margin="0,12,0,0" Click="CancelUpdate" />
+                        </StackPanel>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <Border Style="{StaticResource Panel}">
+                <StackPanel>
+                    <TextBlock Text="{Binding Status, Mode=OneWay}" Style="{StaticResource Title}" AutomationProperties.LiveSetting="Polite" />
+                    <TextBlock Text="{Binding Details, Mode=OneWay}" Style="{StaticResource Soft}" FontSize="13" Margin="0,4,0,0" />
+                    <ProgressBar Margin="0,14,0,0" Value="{Binding Progress, Mode=OneWay}" IsIndeterminate="{Binding ProgressUnknown, Mode=OneWay}"
+                                 Visibility="{Binding Busy, Mode=OneWay, Converter={StaticResource Visible}}" AutomationProperties.Name="Progress" />
+                    <Button Content="Try again" Style="{StaticResource Primary}" Margin="0,14,0,0" HorizontalAlignment="Left" Click="TryAgain"
+                            Visibility="{Binding Failed, Mode=OneWay, Converter={StaticResource Visible}}" />
+                    <UniformGrid Columns="2" Margin="-4,14,-4,0">
+                        <Button Content="Stop speaking" Margin="4,0" IsEnabled="{Binding Ready, Mode=OneWay}" Click="StopSpeaking" ToolTip="Ctrl+Alt+." />
+                        <Button Content="Repeat last reply" Margin="4,0" IsEnabled="{Binding CanRepeat, Mode=OneWay}" Click="RepeatReply" />
+                    </UniformGrid>
+                    <Border Style="{StaticResource Divider}" />
+                    <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding Muted}" IsEnabled="{Binding Ready, Mode=OneWay}" Content="Mute" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Voice" Style="{StaticResource Heading}" />
+            <Border Style="{StaticResource Panel}">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ComboBox ItemsSource="{Binding Voices, Mode=OneWay}" SelectedItem="{Binding Voice}" IsEnabled="{Binding Ready, Mode=OneWay}"
+                                  AutomationProperties.Name="Voice" TextSearch.TextPath="Name">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Name}" />
+                                        <TextBlock Text="{Binding About}" Style="{StaticResource Soft}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button Grid.Column="1" Content="Listen" Margin="8,0,0,0" IsEnabled="{Binding Ready, Mode=OneWay}" Click="Listen" />
+                    </Grid>
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="72" />
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="44" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Volume" VerticalAlignment="Center" />
+                        <Slider Grid.Column="1" Maximum="100" SmallChange="5" LargeChange="10" Value="{Binding Volume}" AutomationProperties.Name="Volume" />
+                        <TextBlock Grid.Column="2" Text="{Binding Volume, Mode=OneWay, StringFormat={}{0:0}%}" Style="{StaticResource Soft}"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Languages" Style="{StaticResource Heading}" />
+            <Border Style="{StaticResource Panel}">
+                <StackPanel>
+                    <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding Hebrew}" IsEnabled="{Binding CanChangeHebrew, Mode=OneWay}"
+                              AutomationProperties.Name="Hebrew replies">
+                        <StackPanel>
+                            <TextBlock Text="Hebrew replies" />
+                            <TextBlock Text="{Binding HebrewDetails, Mode=OneWay}" Style="{StaticResource Soft}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </CheckBox>
+                    <StackPanel Visibility="{Binding HebrewOn, Mode=OneWay, Converter={StaticResource Visible}}">
+                        <Border Style="{StaticResource Divider}" />
+                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding WholePhrases}" AutomationProperties.Name="Wait for whole phrases"
+                                  ToolTip="Try this if Hebrew words sound cut off or joined badly. SkyVoice does it by itself on slower PCs.">
+                            <StackPanel>
+                                <TextBlock Text="Wait for whole phrases" />
+                                <TextBlock Text="Smoother Hebrew that starts about a second later." Style="{StaticResource Soft}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </CheckBox>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="General" Style="{StaticResource Heading}" />
+            <Border Style="{StaticResource Panel}">
+                <StackPanel>
+                    <CheckBox x:Name="Autostart" Style="{StaticResource Switch}" Content="Start with Windows" Click="AutostartChanged" />
+                    <Border Style="{StaticResource Divider}" />
+                    <CheckBox x:Name="CloseToTray" Style="{StaticResource Switch}" Click="CloseToTrayChanged" AutomationProperties.Name="Keep running when closed">
+                        <StackPanel>
+                            <TextBlock Text="Keep running when closed" />
+                            <TextBlock Text="It stays next to the clock until you quit it there." Style="{StaticResource Soft}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </CheckBox>
+                    <Border Style="{StaticResource Divider}" />
+                    <CheckBox x:Name="LookForUpdates" Style="{StaticResource Switch}" Click="LookForUpdatesChanged" AutomationProperties.Name="Look for updates">
+                        <StackPanel>
+                            <TextBlock Text="Look for updates" />
+                            <TextBlock Text="Asks GitHub at the start and once a day" Style="{StaticResource Soft}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </CheckBox>
+                    <Border Style="{StaticResource Divider}" />
+                    <Grid>
+                        <TextBlock Text="Theme" VerticalAlignment="Center" />
+                        <ComboBox x:Name="ThemeBox" Width="140" HorizontalAlignment="Right" SelectionChanged="ThemeChanged" AutomationProperties.Name="Theme">
+                            <ComboBoxItem Content="Like Windows" />
+                            <ComboBoxItem Content="Light" />
+                            <ComboBoxItem Content="Dark" />
+                        </ComboBox>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock x:Name="About" Style="{StaticResource Soft}" Margin="4,16,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</local:ChromeWindow>

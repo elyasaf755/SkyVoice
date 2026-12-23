@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <UseWPF>false</UseWPF>
+    <AssemblyTitle>SkyVoice</AssemblyTitle>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="..\Shared\*.cs" />
+    <Page Remove="@(Page)" />
+    <Resource Remove="@(Resource)" />
+  </ItemGroup>
+</Project>

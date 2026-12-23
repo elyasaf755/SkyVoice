@@ -1,0 +1,32 @@
+#!/bin/sh
+# Refuse commits that contain private files, personal details or secrets.
+# Turn on with: git config core.hooksPath .githooks
+# Personal words to look for go in .git/private-words, one per line, so that they are not published here.
+
+fail() {
+    echo "Commit refused: $1" >&2
+    exit 1
+}
+
+case "$(git config user.email)" in
+    *@users.noreply.github.com) ;;
+    *) fail "the commit would show a real e-mail address. Set user.email to your GitHub no-reply address." ;;
+esac
+
+files=$(git diff --cached --name-only --diff-filter=ACMR)
+private=$(echo "$files" | grep -iE '(^|/)(settings\.json|\.env.*|models|\.venv|build|dist)(/|$)|\.(log|pem|pfx|key|part)(\.[0-9]+)?$')
+[ -z "$private" ] || fail "these files are private: $private"
+
+secrets='gh[pousr]_[A-Za-z0-9]{20}|github_pat_|hf_[A-Za-z0-9]{20}|sk-[A-Za-z0-9_-]{20}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|[A-Za-z]:[\\/]+Users[\\/]+[A-Za-z0-9]'
+found=$(git grep --cached -lIE -e "$secrets" -- . ':!.githooks')
+[ -z "$found" ] || fail "secrets or personal paths in: $found"
+
+words="$(git rev-parse --git-dir)/private-words"
+if [ -s "$words" ]; then
+    found=$(git grep --cached -liaF -f "$words" -- .)
+    [ -z "$found" ] || fail "personal details in: $found"
+    if git config user.name | grep -qiF -f "$words"; then
+        fail "user.name shows a personal name."
+    fi
+fi
+exit 0

@@ -1,0 +1,13 @@
+# Hebrew voice. Install with --no-deps: blue-onnx also lists packages that only its other languages and
+# older models need, and one of them would overwrite the phonemizer that Kokoro uses. It asks for
+# onnxruntime below 1.30, but works with the version in requirements.txt.
+soundfile==0.14.0
+blue-onnx==3.1.0
+renikud-plus==0.6.0
+hebrew-num2words==0.1.0
+num2words==0.5.14
+docopt==0.6.2
+polyg2p==0.1.0
+# These two are only used once, to shrink the pronunciation model after its download.
+onnx==1.24.0
+ml_dtypes==0.7.0

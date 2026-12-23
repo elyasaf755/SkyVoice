@@ -1,0 +1,82 @@
+<local:ChromeWindow x:Class="SkyVoice.InstallWindow"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:SkyVoice"
+                    Title="SkyVoice Setup" Width="520" SizeToContent="Height" WindowStartupLocation="CenterScreen">
+    <Grid Margin="28,8,28,24">
+
+        <StackPanel x:Name="OptionsPage">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="/SkyVoice.png" Width="48" Height="48" RenderOptions.BitmapScalingMode="HighQuality" />
+                <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="Heading" Text="Install SkyVoice" Style="{StaticResource Title}" />
+                    <TextBlock Text="Speaks Skydive's replies in a natural voice." Style="{StaticResource Soft}" FontSize="13" />
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock Text="Languages and voices" Style="{StaticResource Heading}" />
+            <Border Style="{StaticResource Panel}">
+                <StackPanel>
+                    <DockPanel>
+                        <TextBlock Text="Included" Style="{StaticResource Soft}" DockPanel.Dock="Right" VerticalAlignment="Center" />
+                        <StackPanel>
+                            <TextBlock Text="English" />
+                            <TextBlock Text="13 voices" Style="{StaticResource Soft}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </DockPanel>
+                    <Border Style="{StaticResource Divider}" />
+                    <CheckBox x:Name="Hebrew" Style="{StaticResource Switch}" AutomationProperties.Name="Hebrew, 1.7 GB download">
+                        <StackPanel>
+                            <TextBlock Text="Hebrew" />
+                            <TextBlock Text="Reads and speaks Hebrew replies as well, 1.7 GB download" Style="{StaticResource Soft}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </CheckBox>
+                    <Border Style="{StaticResource Divider}" />
+                    <CheckBox x:Name="Kokoro" Style="{StaticResource Switch}" AutomationProperties.Name="Extra English voices, 0.4 GB download">
+                        <StackPanel>
+                            <TextBlock Text="Extra English voices" />
+                            <TextBlock Text="Fenrir, Puck and Liam, 0.4 GB download" Style="{StaticResource Soft}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </CheckBox>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Options" Style="{StaticResource Heading}" />
+            <Border Style="{StaticResource Panel}">
+                <StackPanel>
+                    <CheckBox x:Name="Autostart" Style="{StaticResource Switch}" Content="Start with Windows" IsChecked="True" />
+                    <Border Style="{StaticResource Divider}" />
+                    <CheckBox x:Name="Desktop" Style="{StaticResource Switch}" Content="Add a desktop shortcut" />
+                    <Border Style="{StaticResource Divider}" />
+                    <DockPanel>
+                        <Button Content="Change..." DockPanel.Dock="Right" Click="ChangeFolder" AutomationProperties.Name="Change the folder" />
+                        <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                            <TextBlock Text="Folder" />
+                            <TextBlock x:Name="Folder" Style="{StaticResource Soft}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <DockPanel Margin="0,20,0,0" LastChildFill="False">
+                <Button x:Name="InstallButton" Content="Install" Style="{StaticResource Primary}" MinWidth="120" DockPanel.Dock="Right" IsDefault="True" Click="Install" />
+                <TextBlock x:Name="Space" Style="{StaticResource Soft}" VerticalAlignment="Center" />
+            </DockPanel>
+        </StackPanel>
+
+        <StackPanel x:Name="ProgressPage" Visibility="Collapsed" Margin="0,40">
+            <TextBlock x:Name="ProgressTitle" Text="Installing SkyVoice" Style="{StaticResource Title}" />
+            <local:StepView x:Name="Progress" Margin="0,20,0,0" />
+            <Button Content="Cancel" HorizontalAlignment="Right" MinWidth="100" Margin="0,28,0,0" Click="Cancel" />
+        </StackPanel>
+
+        <StackPanel x:Name="EndPage" Visibility="Collapsed" Margin="0,40">
+            <TextBlock x:Name="EndTitle" Style="{StaticResource Title}" AutomationProperties.LiveSetting="Assertive" />
+            <TextBlock x:Name="EndText" Style="{StaticResource Soft}" FontSize="13" Margin="0,8,0,0" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,28,0,0">
+                <Button x:Name="SecondButton" MinWidth="100" Margin="0,0,8,0" Click="Second" />
+                <Button x:Name="FirstButton" Style="{StaticResource Primary}" MinWidth="120" Click="First" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</local:ChromeWindow>

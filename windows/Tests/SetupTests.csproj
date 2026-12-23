@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyTitle>SkyVoice Setup tests</AssemblyTitle>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Setup\Payload.cs;..\Setup\ProgramFolder.cs;..\Setup\Footprint.cs" LinkBase="Setup" />
+    <Compile Include="..\App\Release.cs" LinkBase="App" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+</Project>
